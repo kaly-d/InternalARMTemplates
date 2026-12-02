@@ -755,3 +755,20 @@ Get Properties
 </details>
 
 ***
+### Scenario 3: Logic App Consumption with Sentinel Trigger and Action to Add Comments to Sentinel Incident, Sentinel API Connection, and Sentinel Workspace
+🌐
+
+| Deployment File | Quick Deploy |
+| :-------------: | :-------------: |
+| [ARM](https://github.com/kaly-d/InternalARMTemplates/blob/main/Logic%20App%20Consumption/ARM/Scenario3File1.json)  | [![Deploy to Azure](https://aka.ms/deploytoazurebutton)](https://portal.azure.com/#create/Microsoft.Template/uri/https%3A%2F%2Fraw.githubusercontent.com%2Fkaly-d%2FInternalARMTemplates%2Frefs%2Fheads%2Fmain%2FLogic%2520App%2520Consumption%2FARM%2FScenario3File1.json)  |
+
+<details>
+  <summary>🔎 What's Included In This Deployment</summary>
+  
+  - New Resource Group
+  - Logic App Consumption configured with both to invoke Public Endpoint
+
+</details>
+
+***
+
