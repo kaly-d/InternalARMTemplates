@@ -105,7 +105,25 @@
                             }
                         }
                     },
-                    "actions": {},
+                    "actions": {
+                        "Add_comment_to_incident_(V3)": {
+                            "type": "ApiConnection",
+                            "inputs": {
+                                "host": {
+                                    "connection": {
+                                        "name": "@parameters('$connections')['azuresentinel']['connectionId']"
+                                    }
+                                },
+                                "method": "post",
+                                "body": {
+                                    "incidentArmId": "@triggerBody()?['object']?['id']",
+                                    "message": "<p class=\"editor-paragraph\">Ack'd</p>"
+                                },
+                                "path": "/Incidents/Comment"
+                            },
+                            "runAfter": {}
+                        }
+                    },
                     "outputs": {}
                 },
                 "parameters": {
