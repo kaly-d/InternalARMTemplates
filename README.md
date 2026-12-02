@@ -718,7 +718,7 @@ Get Properties
   
   - Logic App Custom Connector with 2 actions (1 GET, 1 POST) to invoke Public Endpoint API for testing
   - API Connection to Logic App Custom Connector
-  - Logic App Consumption configured with both to invoke Public Endpoint
+  - Logic App Consumption configured with both actions to invoke Public Endpoint
 
 </details>
 
@@ -755,7 +755,7 @@ Get Properties
 </details>
 
 ***
-### Scenario 3: Logic App Consumption with Sentinel Trigger and Action to Add Comments to Sentinel Incident, Sentinel API Connection, and Sentinel Workspace
+### Scenario 3: Logic App Consumption with Sentinel integration and Sentinel Workspace
 🌐
 
 | Deployment File | Quick Deploy |
@@ -765,8 +765,27 @@ Get Properties
 <details>
   <summary>🔎 What's Included In This Deployment</summary>
   
-  - New Resource Group
-  - Logic App Consumption configured with both to invoke Public Endpoint
+  - Log Analytics Workspace
+  - Sentinel solution attached to Log Analytics Workspace
+  - API Connection for Logic App connectivity to Sentinel via Managed Identity authentication
+  - Logic App Consumption configured with Sentinel Incident trigger and Sentinel-based actions
+
+</details>
+
+<details>
+  <summary><b>📚 See Additional Deployment Instructions ⚠️</b></summary>
+  
+#### Step 1: Generate a Sentinel Incident
+1. Navigate to this Microsoft Sentinel in the Azure Portal
+2. Find your Azure Sentinel workspace
+3. Navigate to Incidents and click "Create incident (Preview)" with any Title, Description, Severity, Status, etc.
+
+#### Step 2: Trigger the playbook
+
+1. Click on the incident created in Step 1, and select **Actions** > **Run playbook** > and **Run** the Logic App that was deployed
+2. Validate that the Logic App was triggered by reviewing the Run History
+
+☑️ Your Logic App is ready for testing/running
 
 </details>
 
