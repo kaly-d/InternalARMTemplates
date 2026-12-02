@@ -7,15 +7,18 @@
 # 📦 What's In This Repository?
 
 ```text
-📁 ARM
-├── 📁 Logic App Standard
+📁 Logic App Consumption
+├── 📁 ARM
 │   ├── 📄 Scenario1File1.json
 │   └── 📄 ...
-├── 📁 Logic App Consumption
+├── 📁 Terraform
+│   ├── 📄 Scenario1File1.tf
+│   └── 📄 ...
+📁 Logic App Standard
+├── 📁 ARM
 │   ├── 📄 Scenario1File1.json
 │   └── 📄 ...
-📁 Bicep
-├── 📁 Logic App Standard
+├── 📁 Bicep
 │   ├── 📄 Scenario1File1.bicep
 │   └── 📄 ...
 📁 Workflow Files
