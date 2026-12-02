@@ -75,7 +75,7 @@ Below are the templates that are created for various scenarios, categorized by t
 
 | Deployment File | Quick Deploy |
 | :-------------: | :-------------: |
-| [ARM](https://github.com/kaly-d/InternalARMTemplates/blob/main/ARM/Logic%20App%20Standard/Scenario1File1.json)  | [![Deploy to Azure](https://aka.ms/deploytoazurebutton)](https://portal.azure.com/#create/Microsoft.Template/uri/https%3A%2F%2Fraw.githubusercontent.com%2Fkaly-d%2FInternalARMTemplates%2Frefs%2Fheads%2Fmain%2FARM%2FLogic%2520App%2520Standard%2FScenario1File1.json)  |
+| [ARM](https://github.com/kaly-d/InternalARMTemplates/blob/main/Logic%20App%20Standard/ARM/Scenario1File1.json)  | [![Deploy to Azure](https://aka.ms/deploytoazurebutton)](https://portal.azure.com/#create/Microsoft.Template/uri/https%3A%2F%2Fraw.githubusercontent.com%2Fkaly-d%2FInternalARMTemplates%2Frefs%2Fheads%2Fmain%2FLogic%2520App%2520Standard%2FARM%2FScenario1File1.json)  |
 
 
 <details>
@@ -98,7 +98,7 @@ Below are the templates that are created for various scenarios, categorized by t
 
 | Deployment File | Quick Deploy |
 | :-------------: | :-------------: |
-| [ARM](https://github.com/kaly-d/InternalARMTemplates/blob/main/ARM/Logic%20App%20Standard/Scenario2File1.json)  | [![Deploy to Azure](https://aka.ms/deploytoazurebutton)](https://portal.azure.com/#create/Microsoft.Template/uri/https%3A%2F%2Fraw.githubusercontent.com%2Fkaly-d%2FInternalARMTemplates%2Frefs%2Fheads%2Fmain%2FARM%2FLogic%2520App%2520Standard%2FScenario2File1.json)  |
+| [ARM](https://github.com/kaly-d/InternalARMTemplates/blob/main/Logic%20App%20Standard/ARM/Scenario2File1.json)  | [![Deploy to Azure](https://aka.ms/deploytoazurebutton)](https://portal.azure.com/#create/Microsoft.Template/uri/https%3A%2F%2Fraw.githubusercontent.com%2Fkaly-d%2FInternalARMTemplates%2Frefs%2Fheads%2Fmain%2FLogic%2520App%2520Standard%2FARM%2FScenario2File1.json)  |
 
 
 <details>
@@ -149,7 +149,7 @@ Below are the templates that are created for various scenarios, categorized by t
 
 | Deployment File | Quick Deploy |
 | :-------------: | :-------------: |
-| [ARM](https://github.com/kaly-d/InternalARMTemplates/blob/main/ARM/Logic%20App%20Standard/Scenario3File1.json)  | [![Deploy to Azure](https://aka.ms/deploytoazurebutton)](https://portal.azure.com/#create/Microsoft.Template/uri/https%3A%2F%2Fraw.githubusercontent.com%2Fkaly-d%2FInternalARMTemplates%2Frefs%2Fheads%2Fmain%2FARM%2FLogic%2520App%2520Standard%2FScenario3File1.json)  |
+| [ARM](https://github.com/kaly-d/InternalARMTemplates/blob/main/Logic%20App%20Standard/ARM/Scenario3File1.json)  | [![Deploy to Azure](https://aka.ms/deploytoazurebutton)](https://portal.azure.com/#create/Microsoft.Template/uri/https%3A%2F%2Fraw.githubusercontent.com%2Fkaly-d%2FInternalARMTemplates%2Frefs%2Fheads%2Fmain%2FLogic%2520App%2520Standard%2FARM%2FScenario3File1.json)  |
 
 <details>
   <summary>🔎 What's Included In This Deployment</summary>
@@ -192,7 +192,7 @@ Below are the templates that are created for various scenarios, categorized by t
 
 | Deployment File | Quick Deploy |
 | :-------------: | :-------------: |
-| [ARM](https://github.com/kaly-d/InternalARMTemplates/blob/main/ARM/Logic%20App%20Standard/Scenario4File1.json)  | [![Deploy to Azure](https://aka.ms/deploytoazurebutton)](https://portal.azure.com/#create/Microsoft.Template/uri/https%3A%2F%2Fraw.githubusercontent.com%2Fkaly-d%2FInternalARMTemplates%2Frefs%2Fheads%2Fmain%2FARM%2FLogic%2520App%2520Standard%2FScenario4File1.json)  |
+| [ARM](https://github.com/kaly-d/InternalARMTemplates/blob/main/Logic%20App%20Standard/ARM/Scenario4File1.json)  | [![Deploy to Azure](https://aka.ms/deploytoazurebutton)](https://portal.azure.com/#create/Microsoft.Template/uri/https%3A%2F%2Fraw.githubusercontent.com%2Fkaly-d%2FInternalARMTemplates%2Frefs%2Fheads%2Fmain%2FLogic%2520App%2520Standard%2FARM%2FScenario4File1.json)  |
 
 
 <details>
@@ -232,7 +232,7 @@ Below are the templates that are created for various scenarios, categorized by t
 
 | Deployment File | Quick Deploy |
 | :-------------: | :-------------: |
-| [ARM](https://github.com/kaly-d/InternalARMTemplates/blob/main/ARM/Logic%20App%20Standard/Scenario5File1.json)  | [![Deploy to Azure](https://aka.ms/deploytoazurebutton)](https://portal.azure.com/#create/Microsoft.Template/uri/https%3A%2F%2Fraw.githubusercontent.com%2Fkaly-d%2FInternalARMTemplates%2Frefs%2Fheads%2Fmain%2FARM%2FLogic%2520App%2520Standard%2FScenario5File1.json)  |
+| [ARM](https://github.com/kaly-d/InternalARMTemplates/blob/main/Logic%20App%20Standard/ARM/Scenario5File1.json)  | [![Deploy to Azure](https://aka.ms/deploytoazurebutton)](https://portal.azure.com/#create/Microsoft.Template/uri/https%3A%2F%2Fraw.githubusercontent.com%2Fkaly-d%2FInternalARMTemplates%2Frefs%2Fheads%2Fmain%2FLogic%2520App%2520Standard%2FARM%2FScenario5File1.json)  |
 
 
 <details>
@@ -259,7 +259,7 @@ Below are the templates that are created for various scenarios, categorized by t
 
 | Deployment File | Quick Deploy |
 | :-------------: | :-------------: |
-| [ARM](https://github.com/kaly-d/InternalARMTemplates/blob/main/ARM/Logic%20App%20Standard/Scenario6File1.json)  | [![Deploy to Azure](https://aka.ms/deploytoazurebutton)](https://portal.azure.com/#create/Microsoft.Template/uri/https%3A%2F%2Fraw.githubusercontent.com%2Fkaly-d%2FInternalARMTemplates%2Frefs%2Fheads%2Fmain%2FARM%2FLogic%2520App%2520Standard%2FScenario6File1.json)  |
+| [ARM](https://github.com/kaly-d/InternalARMTemplates/blob/main/Logic%20App%20Standard/ARM/Scenario6File1.json)  | [![Deploy to Azure](https://aka.ms/deploytoazurebutton)](https://portal.azure.com/#create/Microsoft.Template/uri/https%3A%2F%2Fraw.githubusercontent.com%2Fkaly-d%2FInternalARMTemplates%2Frefs%2Fheads%2Fmain%2FLogic%2520App%2520Standard%2FARM%2FScenario6File1.json)  |
 
 
 <details>
@@ -288,7 +288,7 @@ Below are the templates that are created for various scenarios, categorized by t
 
 | Deployment File | Quick Deploy |
 | :-------------: | :-------------: |
-| [ARM](https://github.com/kaly-d/InternalARMTemplates/blob/main/ARM/Logic%20App%20Standard/Scenario7File1.json)  | [![Deploy to Azure](https://aka.ms/deploytoazurebutton)](https://portal.azure.com/#create/Microsoft.Template/uri/https%3A%2F%2Fraw.githubusercontent.com%2Fkaly-d%2FInternalARMTemplates%2Frefs%2Fheads%2Fmain%2FARM%2FLogic%2520App%2520Standard%2FScenario7File1.json)  |
+| [ARM](https://github.com/kaly-d/InternalARMTemplates/blob/main/Logic%20App%20Standard/ARM/Scenario7File1.json)  | [![Deploy to Azure](https://aka.ms/deploytoazurebutton)](https://portal.azure.com/#create/Microsoft.Template/uri/https%3A%2F%2Fraw.githubusercontent.com%2Fkaly-d%2FInternalARMTemplates%2Frefs%2Fheads%2Fmain%2FLogic%2520App%2520Standard%2FARM%2FScenario7File1.json)  |
 
 
 <details>
@@ -336,7 +336,7 @@ Below are the templates that are created for various scenarios, categorized by t
 
 | Deployment File | Quick Deploy |
 | :-------------: | :-------------: |
-| [ARM](https://github.com/kaly-d/InternalARMTemplates/blob/main/ARM/Logic%20App%20Standard/Scenario8File1.json)  | [![Deploy to Azure](https://aka.ms/deploytoazurebutton)](https://portal.azure.com/#create/Microsoft.Template/uri/https%3A%2F%2Fraw.githubusercontent.com%2Fkaly-d%2FInternalARMTemplates%2Frefs%2Fheads%2Fmain%2FARM%2FLogic%2520App%2520Standard%2FScenario8File1.json)  |
+| [ARM](https://github.com/kaly-d/InternalARMTemplates/blob/main/Logic%20App%20Standard/ARM/Scenario8File1.json)  | [![Deploy to Azure](https://aka.ms/deploytoazurebutton)](https://portal.azure.com/#create/Microsoft.Template/uri/https%3A%2F%2Fraw.githubusercontent.com%2Fkaly-d%2FInternalARMTemplates%2Frefs%2Fheads%2Fmain%2FLogic%2520App%2520Standard%2FARM%2FScenario8File1.json)  |
 
 
 <details>
@@ -366,8 +366,8 @@ Below are the templates that are created for various scenarios, categorized by t
 
 | Deployment File | Quick Deploy |
 | :-------------: | :-------------: |
-| [ARM](https://github.com/kaly-d/InternalARMTemplates/blob/main/ARM/Logic%20App%20Standard/Scenario9File1.json)  | [![Deploy to Azure](https://aka.ms/deploytoazurebutton)](https://portal.azure.com/#create/Microsoft.Template/uri/https%3A%2F%2Fraw.githubusercontent.com%2Fkaly-d%2FInternalARMTemplates%2Frefs%2Fheads%2Fmain%2FARM%2FLogic%2520App%2520Standard%2FScenario9File1.json)  |
-| [Bicep](https://github.com/kaly-d/InternalARMTemplates/blob/main/Bicep/Logic%20App%20Standard/Scenario9File1.bicep) | [See Bicep Deploy Instructions](https://github.com/kaly-d/InternalARMTemplates/blob/main/README.md#-bicep) |
+| [ARM](https://github.com/kaly-d/InternalARMTemplates/blob/main/Logic%20App%20Standard/ARM/Scenario9File1.json)  | [![Deploy to Azure](https://aka.ms/deploytoazurebutton)](https://portal.azure.com/#create/Microsoft.Template/uri/https%3A%2F%2Fraw.githubusercontent.com%2Fkaly-d%2FInternalARMTemplates%2Frefs%2Fheads%2Fmain%2FLogic%2520App%2520Standard%2FARM%2FScenario9File1.json)  |
+| [Bicep](https://github.com/kaly-d/InternalARMTemplates/blob/main/Logic%20App%20Standard/Bicep/Scenario9File1.bicep) | [See Bicep Deploy Instructions](https://github.com/kaly-d/InternalARMTemplates/blob/main/README.md#-bicep) |
 
 <details>
   <summary>🔎 What's Included In This Deployment</summary>
@@ -411,8 +411,8 @@ Below are the templates that are created for various scenarios, categorized by t
 
 | Deployment File | Quick Deploy |
 | :-------------: | :-------------: |
-| [ARM](https://github.com/kaly-d/InternalARMTemplates/blob/main/ARM/Logic%20App%20Standard/Scenario10File1.json)  | [![Deploy to Azure](https://aka.ms/deploytoazurebutton)](https://portal.azure.com/#create/Microsoft.Template/uri/https%3A%2F%2Fraw.githubusercontent.com%2Fkaly-d%2FInternalARMTemplates%2Frefs%2Fheads%2Fmain%2FARM%2FLogic%2520App%2520Standard%2FScenario10File1.json)  |
-| [Bicep](https://github.com/kaly-d/InternalARMTemplates/blob/main/Bicep/Logic%20App%20Standard/Scenario10File1.bicep) | [See Bicep Deploy Instructions](https://github.com/kaly-d/InternalARMTemplates/blob/main/README.md#-bicep) |
+| [ARM](https://github.com/kaly-d/InternalARMTemplates/blob/main/Logic%20App%20Standard/ARM/Scenario10File1.json)  | [![Deploy to Azure](https://aka.ms/deploytoazurebutton)](https://portal.azure.com/#create/Microsoft.Template/uri/https%3A%2F%2Fraw.githubusercontent.com%2Fkaly-d%2FInternalARMTemplates%2Frefs%2Fheads%2Fmain%2FLogic%2520App%2520Standard%2FARM%2FScenario10File1.json)  |
+| [Bicep](https://github.com/kaly-d/InternalARMTemplates/blob/main/Logic%20App%20Standard/Bicep/Scenario10File1.bicep) | [See Bicep Deploy Instructions](https://github.com/kaly-d/InternalARMTemplates/blob/main/README.md#-bicep) |
 
 <details>
   <summary>🔎 What's Included In This Deployment</summary>
@@ -457,7 +457,7 @@ Below are the templates that are created for various scenarios, categorized by t
 
 | Deployment File | Quick Deploy |
 | :-------------: | :-------------: |
-| [ARM](https://github.com/kaly-d/InternalARMTemplates/blob/main/ARM/Logic%20App%20Standard/Scenario11File1.json)  | [![Deploy to Azure](https://aka.ms/deploytoazurebutton)](https://portal.azure.com/#create/Microsoft.Template/uri/https%3A%2F%2Fraw.githubusercontent.com%2Fkaly-d%2FInternalARMTemplates%2Frefs%2Fheads%2Fmain%2FARM%2FLogic%2520App%2520Standard%2FScenario11File1.json)  |
+| [ARM](https://github.com/kaly-d/InternalARMTemplates/blob/main/Logic%20App%20Standard/ARM/Scenario11File1.json)  | [![Deploy to Azure](https://aka.ms/deploytoazurebutton)](https://portal.azure.com/#create/Microsoft.Template/uri/https%3A%2F%2Fraw.githubusercontent.com%2Fkaly-d%2FInternalARMTemplates%2Frefs%2Fheads%2Fmain%2FLogic%2520App%2520Standard%2FARM%2FScenario11File1.json)  |
 
 
 <details>
@@ -526,7 +526,7 @@ ENABLE CHANGE_TRACKING;
 
 | Deployment File | Quick Deploy |
 | :-------------: | :-------------: |
-| [ARM](https://github.com/kaly-d/InternalARMTemplates/blob/main/ARM/Logic%20App%20Standard/Scenario12File1.json)  | [![Deploy to Azure](https://aka.ms/deploytoazurebutton)](https://portal.azure.com/#create/Microsoft.Template/uri/https%3A%2F%2Fraw.githubusercontent.com%2Fkaly-d%2FInternalARMTemplates%2Frefs%2Fheads%2Fmain%2FARM%2FLogic%2520App%2520Standard%2FScenario12File1.json)  |
+| [ARM](https://github.com/kaly-d/InternalARMTemplates/blob/main/Logic%20App%20Standard/ARM/Scenario12File1.json)  | [![Deploy to Azure](https://aka.ms/deploytoazurebutton)](https://portal.azure.com/#create/Microsoft.Template/uri/https%3A%2F%2Fraw.githubusercontent.com%2Fkaly-d%2FInternalARMTemplates%2Frefs%2Fheads%2Fmain%2FLogic%2520App%2520Standard%2FARM%2FScenario12File1.json)  |
 
 
 <details>
@@ -570,7 +570,7 @@ ENABLE CHANGE_TRACKING;
 
 | Deployment File | Quick Deploy |
 | :-------------: | :-------------: |
-| [ARM](https://github.com/kaly-d/InternalARMTemplates/blob/main/ARM/Logic%20App%20Standard/Scenario13File1.json)  | [![Deploy to Azure](https://aka.ms/deploytoazurebutton)](https://portal.azure.com/#create/Microsoft.Template/uri/https%3A%2F%2Fraw.githubusercontent.com%2Fkaly-d%2FInternalARMTemplates%2Frefs%2Fheads%2Fmain%2FARM%2FLogic%2520App%2520Standard%2FScenario13File1.json)  |
+| [ARM](https://github.com/kaly-d/InternalARMTemplates/blob/main/Logic%20App%20Standard/ARM/Scenario13File1.json)  | [![Deploy to Azure](https://aka.ms/deploytoazurebutton)](https://portal.azure.com/#create/Microsoft.Template/uri/https%3A%2F%2Fraw.githubusercontent.com%2Fkaly-d%2FInternalARMTemplates%2Frefs%2Fheads%2Fmain%2FLogic%2520App%2520Standard%2FARM%2FScenario13File1.json)  |
 
 
 <details>
@@ -711,7 +711,7 @@ Get Properties
 
 | Deployment File | Quick Deploy |
 | :-------------: | :-------------: |
-| [ARM](https://github.com/kaly-d/InternalARMTemplates/blob/main/ARM/Logic%20App%20Consumption/Scenario1File1.json)  | [![Deploy to Azure](https://aka.ms/deploytoazurebutton)](https://portal.azure.com/#create/Microsoft.Template/uri/https%3A%2F%2Fraw.githubusercontent.com%2Fkaly-d%2FInternalARMTemplates%2Frefs%2Fheads%2Fmain%2FARM%2FLogic%2520App%2520Consumption%2FScenario1File1.json)  |
+| [ARM](https://github.com/kaly-d/InternalARMTemplates/blob/main/Logic%20App%20Consumption/ARM/Scenario1File1.json)  | [![Deploy to Azure](https://aka.ms/deploytoazurebutton)](https://portal.azure.com/#create/Microsoft.Template/uri/https%3A%2F%2Fraw.githubusercontent.com%2Fkaly-d%2FInternalARMTemplates%2Frefs%2Fheads%2Fmain%2FLogic%2520App%2520Consumption%2FARM%2FScenario1File1.json)  |
 
 <details>
   <summary>🔎 What's Included In This Deployment</summary>
@@ -744,7 +744,7 @@ Get Properties
 
 | Deployment File | Quick Deploy |
 | :-------------: | :-------------: |
-| [Terraform](https://github.com/kaly-d/InternalARMTemplates/blob/main/Terraform/Logic%20App%20Consumption/Scenario2File1.tf)  | [See Terraform Deploy Instructions](https://github.com/kaly-d/InternalARMTemplates/blob/main/README.md#%F0%9D%95%8B-terraform) | 
+| [Terraform](https://github.com/kaly-d/InternalARMTemplates/blob/main/Logic%20App%20Consumption/Terraform/Scenario2File1.tf)  | [See Terraform Deploy Instructions](https://github.com/kaly-d/InternalARMTemplates/blob/main/README.md#%F0%9D%95%8B-terraform) | 
 
 <details>
   <summary>🔎 What's Included In This Deployment</summary>
