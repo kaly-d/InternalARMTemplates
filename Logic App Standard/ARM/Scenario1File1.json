@@ -20,7 +20,7 @@
     "logicAppSubnetName": {
       "type": "String",
       "metadata": {
-        "description": "This will the subnet that is connected to the Logic App's Outbound VNET configuration"
+        "description": "This will be the subnet that is connected to the Logic App's Outbound VNET configuration"
       },
       "defaultValue": "subnet"
     },
