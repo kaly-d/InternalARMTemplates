@@ -15,10 +15,7 @@
         },
         "sentinelConnectionName": {
             "type": "string",
-            "defaultValue": "testSentinelConnection",
-            "metadata": {
-                "description": "Name of the custom connector"
-            }
+            "defaultValue": "testSentinelConnection"
         },
         "sentinelWorkspaceName": {
             "defaultValue": "testSentinelWorkspace",
