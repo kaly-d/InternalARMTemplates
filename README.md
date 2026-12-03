@@ -524,7 +524,7 @@ ENABLE CHANGE_TRACKING;
 
 ***
 
-### Scenario 12: Logic App Standard hosted on Private Endpoint-enabled Storage Account with User-Assigned Managed Identity, integrated with a Windows SQL VM and Private Endpoint-enabled SQL Server/Database
+### Scenario 12: Logic App Standard hosted on Private Endpoint-enabled Storage Account with User-Assigned Managed Identity, integrated with a Windows SQL VM and Private Endpoint-enabled SQL Server/Database and User-Assigned Managed Identity authentication
 🔒 | 🗂️
 
 | Deployment File | Quick Deploy |
@@ -550,6 +550,7 @@ ENABLE CHANGE_TRACKING;
   - [Associates Logic App Standard with VNET/subnet]
   - SQL Server (with Private Endpoint-related components)
   - SQL Database (Pre-configured data)
+  - [Authenticates the User-Assigned Managed Identity on SQL Server]
 
 </details>
 
