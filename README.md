@@ -779,7 +779,8 @@ Get Properties
 <details>
   <summary><b>📚 See Additional Deployment Instructions ⚠️</b></summary>
   
-#### Step 1: Generate a Sentinel Incident
+#### Step 1: Deploy the above template
+#### Step 2: Generate a Sentinel Incident
 1. Navigate to this Microsoft Sentinel in the Azure Portal
 2. Find your Azure Sentinel workspace
 3. Navigate to Incidents and click "Create incident (Preview)" with any Title, Description, Severity, Status, etc.
@@ -794,4 +795,32 @@ Get Properties
 </details>
 
 ***
+### Scenario 4: Logic App Consumption with Teams integration 
 
+| Deployment File | Quick Deploy |
+| :-------------: | :-------------: |
+| [ARM](https://github.com/kaly-d/InternalARMTemplates/blob/main/Logic%20App%20Consumption/ARM/Scenario4File1.json)  | [![Deploy to Azure](https://aka.ms/deploytoazurebutton)](https://portal.azure.com/#create/Microsoft.Template/uri/https%3A%2F%2Fraw.githubusercontent.com%2Fkaly-d%2FInternalARMTemplates%2Frefs%2Fheads%2Fmain%2FLogic%2520App%2520Consumption%2FARM%2FScenario4File1.json)  |
+
+<details>
+  <summary>🔎 What's Included In This Deployment</summary>
+  
+  - Logic App Consumption with Teams connector (Post adaptive card action)
+  - Teams API connection
+
+</details>
+
+<details>
+  <summary><b>📚 See Additional Deployment Instructions ⚠️</b></summary>
+  
+#### Step 1: Deploy the above template
+#### Step 2: Authorize the Teams connection
+1. Navigate to the API connection in the Azure Portal
+2. Under **Edit API connection**, click **Authorize** to establish a connection to your O365 account, and click **Save**.
+
+#### Step 3: Trigger the Logic App
+
+☑️ Your Logic App is ready for testing/running
+
+</details>
+
+***
