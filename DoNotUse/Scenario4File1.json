@@ -1,0 +1,126 @@
+{
+    "$schema": "https://schema.management.azure.com/schemas/2015-01-01/deploymentTemplate.json#",
+    "contentVersion": "1.0.0.0",
+    "parameters": {
+        "location": {
+            "type": "string",
+            "defaultValue": "[resourceGroup().location]"
+        },
+        "logicAppName": {
+            "type": "string",
+            "defaultValue": "testLogicApp",
+            "metadata": {
+                "description": "Name of the Logic App (playbook)"
+            }
+        },
+        "teamsConnectionName": {
+            "type": "string",
+            "defaultValue": "teamsConnection"
+        },
+        "recipientTeamsAccount": {
+            "type": "string",
+            "defaultValue": "",
+            "metadata": {
+                "description": "Recipient Teams account for notifications"
+            }
+        }
+    },
+    "variables": {},
+    "resources": [
+        {
+            "type": "Microsoft.web/connections",
+            "apiVersion": "2018-07-01-preview",
+            "id": "[concat('/subscriptions/', subscription().subscriptionId, '/resourceGroups/', resourceGroup().name, '/providers/Microsoft.Web/connections/', parameters('teamsConnectionName'))]",
+            "name": "[parameters('teamsConnectionName')]",
+            "kind": "V1",
+            "location": "[parameters('location')]",
+            "properties": {
+                "displayName": "[parameters('teamsConnectionName')]",
+                "authenticatedUser": {},
+                "overallStatus": "Connected",
+                "statuses": [
+                    {
+                        "status": "Connected"
+                    }
+                ],
+                "connectionState": "Enabled",
+                "parameterValues": {},
+                "customParameterValues": {},
+                "api": {
+                    "name": "[parameters('teamsConnectionName')]",
+                    "id": "[concat('/subscriptions/', subscription().subscriptionId, '/providers/Microsoft.Web/locations/', parameters('location'), '/managedApis/teams')]",
+                    "type": "Microsoft.Web/locations/managedApis"
+                }
+            }
+        },
+        {
+            "apiVersion": "2016-10-01",
+            "name": "[parameters('logicAppName')]",
+            "dependsOn": [
+                "[resourceId('Microsoft.Web/connections', parameters('teamsConnectionName'))]"
+            ],
+            "type": "Microsoft.Logic/workflows",
+            "location": "[parameters('location')]",
+            "identity": {
+                "type": "SystemAssigned"
+            },
+            "tags": {},
+            "properties": {
+                "definition": {
+                    "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+                    "contentVersion": "1.0.0.0",
+                    "parameters": {
+                        "$connections": {
+                            "defaultValue": {},
+                            "type": "Object"
+                        }
+                    },
+                    "triggers": {
+                        "When_an_HTTP_request_is_received": {
+                            "type": "Request",
+                            "kind": "Http"
+                        }
+                    },
+                    "actions": {
+                        "Post_adaptive_card_and_wait_for_a_response": {
+                            "runAfter": {},
+                            "type": "ApiConnectionWebhook",
+                            "inputs": {
+                                "host": {
+                                    "connection": {
+                                        "name": "@parameters('$connections')['teams']['connectionId']"
+                                    }
+                                },
+                                "body": {
+                                    "notificationUrl": "@listCallbackUrl()",
+                                    "body": {
+                                        "messageBody": "{\n    \"$schema\": \"http://adaptivecards.io/schemas/adaptive-card.json\",\n    \"type\": \"AdaptiveCard\",\n    \"version\": \"1.0\",\n    \"body\": [\n        {\n            \"type\": \"TextBlock\",\n            \"text\": \"Poll Request\",\n            \"id\": \"Title\",\n            \"spacing\": \"Medium\",\n            \"horizontalAlignment\": \"Center\",\n            \"size\": \"ExtraLarge\",\n            \"weight\": \"Bolder\",\n            \"color\": \"Accent\"\n        },\n        {\n            \"type\": \"TextBlock\",\n            \"text\": \"Header Tagline Text\",\n            \"id\": \"acHeaderTagLine\",\n            \"separator\": true\n        },\n        {\n            \"type\": \"TextBlock\",\n            \"text\": \"Poll Header\",\n            \"weight\": \"Bolder\",\n            \"size\": \"ExtraLarge\",\n            \"spacing\": \"None\",\n            \"id\": \"acHeader\"\n        },\n        {\n            \"type\": \"TextBlock\",\n            \"text\": \"Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer vestibulum lorem eget neque sollicitudin, quis malesuada felis ultrices. \",\n            \"id\": \"acInstructions\",\n            \"wrap\": true\n        },\n        {\n            \"type\": \"TextBlock\",\n            \"text\": \"Poll Question\",\n            \"id\": \"acPollQuestion\"\n        },\n        {\n            \"type\": \"Input.ChoiceSet\",\n            \"placeholder\": \"Select from these choices\",\n            \"choices\": [\n                {\n                    \"title\": \"Choice 1\",\n                    \"value\": \"Choice 1\"\n                },\n                {\n                    \"title\": \"Choice 2\",\n                    \"value\": \"Choice 2\"\n                },\n                {\n                    \"title\": \"Choice 3\",\n                    \"value\": \"Choice 3\"\n                }\n            ],\n            \"id\": \"acPollChoices\",\n            \"style\": \"expanded\"\n        }\n    ],\n    \"actions\": [\n        {\n            \"type\": \"Action.Submit\",\n            \"title\": \"Submit\",\n            \"id\": \"btnSubmit\"\n        }\n    ]\n}",
+                                        "updateMessage": "Thanks for your response!",
+                                        "recipient": {
+                                            "to": "[parameters('recipientTeamsAccount')]"
+                                        }
+                                    }
+                                },
+                                "path": "/v1.0/teams/conversation/gatherinput/poster/Flow bot/location/@{encodeURIComponent('Chat with Flow bot')}/$subscriptions"
+                            }
+                        }
+                    },
+                    "outputs": {}
+                },
+                "state": "Enabled",
+                "parameters": {
+                    "$connections": {
+                        "value": {
+                            "teams": {
+                                "id": "[concat('/subscriptions/', subscription().subscriptionId, '/providers/Microsoft.Web/locations/', parameters('location'), '/managedApis/teams/')]",
+                                "connectionId": "[concat('/subscriptions/', subscription().subscriptionId, '/resourceGroups/', resourceGroup().name, '/providers/Microsoft.Web/connections/', parameters('teamsConnectionName'))]",
+                                "connectionName": "[parameters('teamsConnectionName')]",
+                                "connectionProperties": {}
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    ]
+}
