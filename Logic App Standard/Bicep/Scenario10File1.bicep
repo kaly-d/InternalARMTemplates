@@ -1,6 +1,6 @@
 param location string = resourceGroup().location
 
-@description('This will the VNET that is connected to the Logic App\'s Outbound VNET configuration and also the Storage Private Endpoint')
+@description('This will be the VNET that is connected to the Logic App\'s Outbound VNET configuration and also the Storage Private Endpoint')
 param virtualNetworkName string = 'vnet'
 param vnetAddressPrefix string = '10.0.0.0/16'
 param logicAppSubnetName string = 'logicAppSubnet'
