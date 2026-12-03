@@ -568,7 +568,7 @@ ENABLE CHANGE_TRACKING;
 </details>
 
 ***
-### Scenario 13: Logic App Standard hosted on Private Endpoint-enabled Storage Account with User-Assigned Managed Identity, integrated with a Windows VM hosting MSMQ Server, integrated with Logic App
+### Scenario 13: Logic App Standard hosted on Private Endpoint-enabled Storage Account with User-Assigned Managed Identity, integrated with a Windows VM hosting MSMQ Server
 🔒 | 🗂️
 
 | Deployment File | Quick Deploy |
