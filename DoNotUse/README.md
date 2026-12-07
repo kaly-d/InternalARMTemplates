@@ -38,19 +38,5 @@
   </tr>
 </table>
 
-# Scenario 2: Logic App Consumption with HTTP Trigger
-
-```bash
-az account set --subscription SUBSCRIPTION-NAME-OR-ID
-terraform init
-terraform validate
-terraform plan -out=tfplan
-```
-
-Enter the parameter names here when prompted.
-
-```bash
-terraform apply "tfplan"
-```
-***
+# Scenario 14: Logic App Standard with Easy auth
 
