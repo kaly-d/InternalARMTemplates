@@ -46,7 +46,6 @@
         },
         "logicAppName": {
             "type": "String",
-            "defaultValue": "logicApp",
             "metadata": {
                 "description": "The name of the Logic App"
             }
@@ -60,7 +59,6 @@
         },
         "storageAccountName": {
             "type": "String",
-            "defaultValue": "storageaccount",
             "metadata": {
                 "description": "The name of the Storage Account"
             }
@@ -74,7 +72,6 @@
         },
         "keyVaultName": {
             "type": "string",
-            "defaultValue": "keyvault",
             "metadata": {
                 "description": "The name of the Key Vault"
             }
