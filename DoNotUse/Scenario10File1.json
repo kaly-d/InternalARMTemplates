@@ -611,6 +611,10 @@
                         {
                             "name": "LOGIC_APPS_POWERSHELL_VERSION",
                             "value": 7.4
+                        },
+                        {
+                            "name": "keyVault_VaultUri",
+                            "value": "[concat('https://', parameters('keyVaultName'), '.vault.azure.net/')]"
                         }
                     ],
                     "cors": {},
@@ -719,8 +723,8 @@
             "name": "[parameters('keyVaultName')]",
             "location": "[parameters('location')]",
             "dependsOn": [
-                  "[resourceId('Microsoft.Web/sites', parameters('logicAppName'))]",
-                  "[resourceId('Microsoft.ManagedIdentity/userAssignedIdentities', parameters('userAssignedIdentityName'))]"
+                "[resourceId('Microsoft.Web/sites', parameters('logicAppName'))]",
+                "[resourceId('Microsoft.ManagedIdentity/userAssignedIdentities', parameters('userAssignedIdentityName'))]"
             ],
             "tags": {},
             "properties": {
