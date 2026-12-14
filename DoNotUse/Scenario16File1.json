@@ -18,10 +18,7 @@
             "defaultValue": "10.0.0.0/16"
         },
         "logicAppSubnetName": {
-            "type": "String",
-            "metadata": {
-                "description": "This will be the subnet that is connected to the Logic App's Outbound VNET configuration"
-            },
+            "type": "string",
             "defaultValue": "logicAppSubnet"
         },
         "logicAppSubnetPrefix": {
@@ -29,12 +26,20 @@
             "defaultValue": "10.0.0.0/24"
         },
         "storageSubnetName": {
-            "type": "String",
+            "type": "string",
             "defaultValue": "storageSubnet"
         },
         "storageSubnetPrefix": {
             "type": "string",
             "defaultValue": "10.0.1.0/24"
+        },
+        "vmSubnetName": {
+            "type": "string",
+            "defaultValue": "vmSubnet"
+        },
+        "vmSubnetPrefix": {
+            "type": "string",
+            "defaultValue": "10.0.2.0/24"
         },
         "keyVaultSubnetName": {
             "type": "String",
@@ -42,26 +47,19 @@
         },
         "keyVaultSubnetPrefix": {
             "type": "string",
-            "defaultValue": "10.0.2.0/24"
+            "defaultValue": "10.0.3.0/24"
         },
         "logicAppName": {
-            "type": "String",
-            "metadata": {
-                "description": "The name of the Logic App"
-            }
+            "type": "String"
         },
         "hostingPlanName": {
             "type": "string",
-            "defaultValue": "hostingPlan",
             "metadata": {
                 "description": "This will be the WS1 App Service Plan hosting the Logic App"
             }
         },
         "storageAccountName": {
-            "type": "String",
-            "metadata": {
-                "description": "The name of the Storage Account"
-            }
+            "type": "String"
         },
         "userAssignedIdentityName": {
             "type": "string",
@@ -69,6 +67,87 @@
             "metadata": {
                 "description": "This will be the User-Assigned Identity that your Logic App will use to authenticate to Storage"
             }
+        },
+        "vmName": {
+            "type": "string",
+            "defaultValue": "vmkaly"
+        },
+        "vmSize": {
+            "type": "string",
+            "defaultValue": "Standard_B2ls_v2"
+        },
+        "vmAdminUsername": {
+            "type": "string"
+        },
+        "vmAdminPassword": {
+            "type": "secureString"
+        },
+        "vmNicName": {
+            "type": "string",
+            "defaultValue": "nic"
+        },
+        "vmNsgName": {
+            "type": "string",
+            "defaultValue": "nsg"
+        },
+        "vmPublicIpName": {
+            "type": "string",
+            "defaultValue": "pip"
+        },
+        "enableAutoShutdown": {
+            "type": "bool",
+            "defaultValue": true
+        },
+        "autoShutdownTime": {
+            "type": "string",
+            "defaultValue": "1700",
+            "metadata": {
+                "description": "24-hour format HHmm when you want to shut down your VM"
+            }
+        },
+        "autoShutdownTimeZone": {
+            "type": "string",
+            "defaultValue": "Pacific Standard Time",
+            "metadata": {
+                "description": "The timezone the auto-shutdown of the VM will follow"
+            }
+        },
+        "autoShutdownNotificationEnabled": {
+            "type": "bool",
+            "defaultValue": false,
+            "metadata": {
+                "description": "Send a notification before VM auto-shutdown."
+            }
+        },
+        "autoShutdownNotificationMinutes": {
+            "type": "int",
+            "defaultValue": 30,
+            "metadata": {
+                "description": "Number of minutes before shutdown to send the notification. Ignored when notifications are disabled."
+            }
+        },
+        "autoShutdownNotificationLocale": {
+            "type": "string",
+            "defaultValue": "en"
+        },
+        "enableBastion": {
+            "type": "Bool",
+            "defaultValue": true
+        },
+        "bastionName": {
+            "type": "String",
+            "defaultValue": "vnet-bastion"
+        },
+        "bastionDnsName": {
+            "type": "String",
+            "defaultValue": "[concat('bastion-', uniqueString(resourceGroup().id, parameters('virtualNetworkName')))]"
+        },
+        "bastionSkuName": {
+            "type": "String",
+            "defaultValue": "Developer",
+            "allowedValues": [
+                "Developer"
+            ]
         },
         "keyVaultName": {
             "type": "string",
@@ -81,6 +160,9 @@
         "uamiResourceId": "[resourceId('Microsoft.ManagedIdentity/userAssignedIdentities', parameters('userAssignedIdentityName'))]",
         "subnetResourceId": "[resourceId('Microsoft.Network/virtualNetworks/subnets', parameters('virtualNetworkName'), parameters('logicAppSubnetName'))]",
         "serverFarmResourceId": "[resourceId('Microsoft.Web/serverfarms', parameters('hostingPlanName'))]",
+        "vmSubnetResourceId": "[resourceId('Microsoft.Network/virtualNetworks/subnets', parameters('virtualNetworkName'), parameters('vmSubnetName'))]",
+        "vmNicResourceId": "[resourceId('Microsoft.Network/networkInterfaces', parameters('vmNicName'))]",
+        "vmPublicIpResourceId": "[resourceId('Microsoft.Network/publicIPAddresses', parameters('vmPublicIpName'))]",
         "storageScope": "[resourceId('Microsoft.Storage/storageAccounts', parameters('storageAccountName'))]",
         "blobUri": "[concat('https://', parameters('storageAccountName'), '.blob.core.windows.net')]",
         "queueUri": "[concat('https://', parameters('storageAccountName'), '.queue.core.windows.net')]",
@@ -99,6 +181,7 @@
         "virtualNetworkLinksSuffixBlobStorageName": "[concat(variables('privateStorageBlobDnsZoneName'), '-link')]",
         "virtualNetworkLinksSuffixQueueStorageName": "[concat(variables('privateStorageQueueDnsZoneName'), '-link')]",
         "virtualNetworkLinksSuffixTableStorageName": "[concat(variables('privateStorageTableDNSZoneName'), '-link')]",
+        "vnetResourceId": "[resourceId('Microsoft.Network/virtualNetworks', parameters('virtualNetworkName'))]",
         "virtualNetworkLinksSuffixKeyVaultName": "[concat(variables('privateKeyVaultDnsZoneName'), '-link')]"
     },
     "resources": [
@@ -124,6 +207,9 @@
             "apiVersion": "2020-07-01",
             "name": "[parameters('virtualNetworkName')]",
             "location": "[parameters('location')]",
+            "dependsOn": [
+                "[resourceId('Microsoft.Network/networkSecurityGroups', parameters('vmNsgName'))]"
+            ],
             "properties": {
                 "addressSpace": {
                     "addressPrefixes": [
@@ -156,6 +242,17 @@
                         }
                     },
                     {
+                        "name": "[parameters('vmSubnetName')]",
+                        "properties": {
+                            "addressPrefix": "[parameters('vmSubnetPrefix')]",
+                            "privateEndpointNetworkPolicies": "Enabled",
+                            "privateLinkServiceNetworkPolicies": "Enabled",
+                            "networkSecurityGroup": {
+                                "id": "[resourceId('Microsoft.Network/networkSecurityGroups', parameters('vmNsgName'))]"
+                            }
+                        }
+                    },
+                    {
                         "name": "[parameters('keyVaultSubnetName')]",
                         "properties": {
                             "addressPrefix": "[parameters('keyVaultSubnetPrefix')]",
@@ -164,6 +261,191 @@
                         }
                     }
                 ]
+            }
+        },
+        {
+            "type": "Microsoft.Network/publicIPAddresses",
+            "apiVersion": "2024-01-01",
+            "name": "[parameters('vmPublicIpName')]",
+            "location": "[parameters('location')]",
+            "sku": {
+                "name": "Standard"
+            },
+            "properties": {
+                "publicIPAllocationMethod": "Static"
+            }
+        },
+        {
+            "type": "Microsoft.Network/networkSecurityGroups",
+            "apiVersion": "2024-01-01",
+            "name": "[parameters('vmNsgName')]",
+            "location": "[parameters('location')]",
+            "properties": {
+                "securityRules": [
+                    {
+                        "name": "Allow-RDP",
+                        "properties": {
+                            "priority": 100,
+                            "direction": "Inbound",
+                            "access": "Allow",
+                            "protocol": "Tcp",
+                            "sourceAddressPrefix": "*",
+                            "sourcePortRange": "*",
+                            "destinationAddressPrefix": "[parameters('vmSubnetPrefix')]",
+                            "destinationPortRange": "3389"
+                        }
+                    },
+                    {
+                        "name": "Allow-LogicApp-To-VM",
+                        "properties": {
+                            "priority": 101,
+                            "direction": "Inbound",
+                            "access": "Allow",
+                            "protocol": "Tcp",
+                            "sourceAddressPrefix": "[parameters('logicAppSubnetPrefix')]",
+                            "sourcePortRange": "*",
+                            "destinationAddressPrefix": "*",
+                            "destinationPortRange": "443"
+                        }
+                    },
+                    {
+                        "name": "Allow-Bastion-To-VM",
+                        "properties": {
+                            "priority": 102,
+                            "direction": "Inbound",
+                            "access": "Allow",
+                            "protocol": "*",
+                            "sourcePortRange": "*",
+                            "sourceAddressPrefix": "168.63.129.16",
+                            "destinationAddressPrefix": "[parameters('vmSubnetPrefix')]",
+                            "destinationPortRanges": [
+                                "22",
+                                "3389"
+                            ]
+                        }
+                    }
+                ]
+            }
+        },
+        {
+            "type": "Microsoft.Network/networkInterfaces",
+            "apiVersion": "2024-01-01",
+            "name": "[parameters('vmNicName')]",
+            "location": "[parameters('location')]",
+            "dependsOn": [
+                "[resourceId('Microsoft.Network/virtualNetworks', parameters('virtualNetworkName'))]",
+                "[resourceId('Microsoft.Network/publicIPAddresses', parameters('vmPublicIpName'))]",
+                "[resourceId('Microsoft.Network/networkSecurityGroups', parameters('vmNsgName'))]"
+            ],
+            "properties": {
+                "ipConfigurations": [
+                    {
+                        "name": "ipconfig1",
+                        "properties": {
+                            "privateIPAllocationMethod": "Dynamic",
+                            "subnet": {
+                                "id": "[variables('vmSubnetResourceId')]"
+                            },
+                            "publicIPAddress": {
+                                "id": "[variables('vmPublicIpResourceId')]"
+                            }
+                        }
+                    }
+                ],
+                "networkSecurityGroup": {
+                    "id": "[resourceId('Microsoft.Network/networkSecurityGroups', parameters('vmNsgName'))]"
+                }
+            }
+        },
+        {
+            "type": "Microsoft.Compute/virtualMachines",
+            "apiVersion": "2024-07-01",
+            "name": "[parameters('vmName')]",
+            "location": "[parameters('location')]",
+            "dependsOn": [
+                "[resourceId('Microsoft.Network/networkInterfaces', parameters('vmNicName'))]"
+            ],
+            "properties": {
+                "hardwareProfile": {
+                    "vmSize": "[parameters('vmSize')]"
+                },
+                "storageProfile": {
+                    "imageReference": {
+                        "publisher": "MicrosoftWindowsServer",
+                        "offer": "WindowsServer",
+                        "sku": "2022-datacenter-azure-edition",
+                        "version": "latest"
+                    },
+                    "osDisk": {
+                        "createOption": "FromImage",
+                        "managedDisk": {
+                            "storageAccountType": "Standard_LRS"
+                        }
+                    }
+                },
+                "osProfile": {
+                    "computerName": "[parameters('vmName')]",
+                    "adminUsername": "[parameters('vmAdminUsername')]",
+                    "adminPassword": "[parameters('vmAdminPassword')]"
+                },
+                "networkProfile": {
+                    "networkInterfaces": [
+                        {
+                            "id": "[variables('vmNicResourceId')]"
+                        }
+                    ]
+                },
+                "securityProfile": {
+                    "securityType": "TrustedLaunch",
+                    "uefiSettings": {
+                        "secureBootEnabled": true,
+                        "vTpmEnabled": true
+                    }
+                }
+            }
+        },
+        {
+            "condition": "[parameters('enableAutoShutdown')]",
+            "type": "Microsoft.DevTestLab/schedules",
+            "apiVersion": "2018-09-15",
+            "name": "[concat('shutdown-computevm-', parameters('vmName'))]",
+            "location": "[parameters('location')]",
+            "dependsOn": [
+                "[resourceId('Microsoft.Compute/virtualMachines', parameters('vmName'))]"
+            ],
+            "properties": {
+                "status": "Enabled",
+                "taskType": "ComputeVmShutdownTask",
+                "dailyRecurrence": {
+                    "time": "[parameters('autoShutdownTime')]"
+                },
+                "timeZoneId": "[parameters('autoShutdownTimeZone')]",
+                "notificationSettings": {
+                    "status": "[if(parameters('autoShutdownNotificationEnabled'), 'Enabled', 'Disabled')]",
+                    "timeInMinutes": "[parameters('autoShutdownNotificationMinutes')]",
+                    "notificationLocale": "[parameters('autoShutdownNotificationLocale')]"
+                },
+                "targetResourceId": "[resourceId('Microsoft.Compute/virtualMachines', parameters('vmName'))]"
+            }
+        },
+        {
+            "condition": "[parameters('enableBastion')]",
+            "type": "Microsoft.Network/bastionHosts",
+            "apiVersion": "2025-07-01",
+            "name": "[parameters('bastionName')]",
+            "location": "[parameters('location')]",
+            "dependsOn": [
+                "[resourceId('Microsoft.Network/virtualNetworks', parameters('virtualNetworkName'))]"
+            ],
+            "sku": {
+                "name": "[parameters('bastionSkuName')]"
+            },
+            "properties": {
+                "dnsName": "[concat(parameters('bastionDnsName'), '.', parameters('location'), '.bastionglobal.azure.com')]",
+                "scaleUnits": 2,
+                "virtualNetwork": {
+                    "id": "[variables('vnetResourceId')]"
+                }
             }
         },
         {
@@ -611,15 +893,12 @@
                         {
                             "name": "LOGIC_APPS_POWERSHELL_VERSION",
                             "value": 7.4
-                        },
-                        {
-                            "name": "keyVault_VaultUri",
-                            "value": "[concat('https://', parameters('keyVaultName'), '.vault.azure.net/')]"
                         }
                     ],
                     "cors": {},
                     "use32BitWorkerProcess": false,
                     "ftpsState": "FtpsOnly",
+                    "vnetPrivatePortsCount": 2,
                     "netFrameworkVersion": "v8.0"
                 },
                 "clientAffinityEnabled": false,
@@ -783,6 +1062,52 @@
                     {
                         "tenantId": "[subscription().tenantId]",
                         "objectId": "[reference(resourceId('Microsoft.Web/sites', parameters('logicAppName')), '2022-03-01', 'Full').identity.principalId]",
+                        "permissions": {
+                            "keys": [
+                                "Get",
+                                "List",
+                                "Update",
+                                "Create",
+                                "Import",
+                                "Delete",
+                                "Recover",
+                                "Backup",
+                                "Restore",
+                                "GetRotationPolicy",
+                                "SetRotationPolicy",
+                                "Rotate"
+                            ],
+                            "secrets": [
+                                "Get",
+                                "List",
+                                "Set",
+                                "Delete",
+                                "Recover",
+                                "Backup",
+                                "Restore"
+                            ],
+                            "certificates": [
+                                "Get",
+                                "List",
+                                "Update",
+                                "Create",
+                                "Import",
+                                "Delete",
+                                "Recover",
+                                "Backup",
+                                "Restore",
+                                "ManageContacts",
+                                "ManageIssuers",
+                                "GetIssuers",
+                                "ListIssuers",
+                                "SetIssuers",
+                                "DeleteIssuers"
+                            ]
+                        }
+                    },
+                    {
+                        "tenantId": "[subscription().tenantId]",
+                        "objectId": "[reference(variables('uamiResourceId'), '2018-11-30').principalId]",
                         "permissions": {
                             "keys": [
                                 "Get",
