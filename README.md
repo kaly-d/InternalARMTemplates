@@ -705,6 +705,48 @@ Get Properties
 
 </details>
 
+***
+
+### Scenario 14: Logic App Standard hosted on Private Endpoint-enabled Storage Account with User-Assigned Managed Identity, integrated with a Private Endpoint-enabled Key Vault and User/System-Assigned Managed Identity authentication
+🔒 | 🗂️
+
+| Deployment File | Quick Deploy |
+| :-------------: | :-------------: |
+| [ARM](https://github.com/kaly-d/InternalARMTemplates/blob/main/Logic%20App%20Standard/ARM/Scenario14File1.json)  | [![Deploy to Azure](https://aka.ms/deploytoazurebutton)](https://portal.azure.com/#create/Microsoft.Template/uri/https%3A%2F%2Fraw.githubusercontent.com%2Fkaly-d%2FInternalARMTemplates%2Frefs%2Fheads%2Fmain%2FLogic%2520App%2520Standard%2FARM%2FScenario14File1.json)  |
+
+
+<details>
+  <summary>🔎 What's Included In This Deployment</summary>
+
+  - Virtual Network + 4 Subnets (1 for Logic App, 1 for Storage, 1 for Virtual Machine, 1 for Key Vault)
+  - User-Assigned Managed Identity
+  - Azure Key Vault
+  - App Service Plan (WS1 SKU)
+  - Storage Account (Public Access Disabled)
+  - Private DNS Zones for Key Vault, File, Blob, Queue, and Table Services
+  - Virtual Network Links for VNET and Private DNS Zones
+  - Private Endpoints for Key Vault, File, Blob, Queue, and Table Services
+  - Private DNS Zone Groups for Key Vault, File, Blob, Queue, and Table Services
+  - [Grant UAMI permissions on Storage]
+  - Logic App Standard (hosted on WS1)
+  - [Associates Logic App Standard with VNET/subnet]
+  - [Authenticates the User-Assigned Managed Identity & System-Assigned Managed Identity on Key Vault]
+
+</details>
+
+<details>
+  <summary><b>📚 See Additional Deployment Instructions ⚠️</b></summary>
+
+#### Step 1: Deploy the above template
+
+#### Step 2: Finish setting up the Logic App and deploying the workflows for end-to-end testing
+1. On this GitHub repository, navigate to the **Workflows** folder.
+2. Download the **keyVaultWorkflows.zip** file. This contains the workflow zip for this scenario.
+3. In the same folder, see the **README.md** for instructions on deploying the zip file to your Logic App, using AZ CLI.
+
+☑️ Once the workflows have been deployed, test your workflows which will create and list secret on the Key Vault respectively.
+
+</details>
 
 ***
 
@@ -757,6 +799,7 @@ Get Properties
   - Logic App Consumption configured with both to invoke Public Endpoint
 
 </details>
+
 
 ***
 ### Scenario 3: Logic App Consumption with Sentinel integration and Sentinel Workspace
