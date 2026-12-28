@@ -826,7 +826,8 @@
             "dependsOn": [
                 "[resourceId('Microsoft.Web/serverfarms', parameters('hostingPlanName'))]",
                 "[resourceId('Microsoft.Storage/storageAccounts', parameters('storageAccountName'))]",
-                "[resourceId('Microsoft.ManagedIdentity/userAssignedIdentities', parameters('userAssignedIdentityName'))]"
+                "[resourceId('Microsoft.ManagedIdentity/userAssignedIdentities', parameters('userAssignedIdentityName'))]",
+                "[resourceId('Microsoft.KeyVault/vaults/secrets', parameters('keyVaultName'), parameters('secretName'))]"
             ],
             "identity": {
                 "type": "SystemAssigned, UserAssigned",
@@ -895,7 +896,11 @@
                         {
                             "name": "LOGIC_APPS_POWERSHELL_VERSION",
                             "value": 7.4
-                        }
+                        },
+                        {
+    "name": "MySecretSetting",
+    "value": "[format('@Microsoft.KeyVault(VaultName={0};SecretName={1})', parameters('keyVaultName'), parameters('secretName'))]"
+}
                     ],
                     "cors": {},
                     "use32BitWorkerProcess": false,
