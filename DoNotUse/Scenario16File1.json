@@ -154,7 +154,9 @@
             "metadata": {
                 "description": "The name of the Key Vault"
             }
-        }
+        },
+        "secretName":   { "type": "string" },
+    "secretValue":  { "type": "securestring" }
     },
     "variables": {
         "uamiResourceId": "[resourceId('Microsoft.ManagedIdentity/userAssignedIdentities', parameters('userAssignedIdentityName'))]",
@@ -1167,6 +1169,15 @@
                     "virtualNetworkRules": []
                 }
             }
-        }
+        },
+        {
+      "type": "Microsoft.KeyVault/vaults/secrets",
+      "apiVersion": "2023-07-01",
+      "name": "[format('{0}/{1}', parameters('keyVaultName'), parameters('secretName'))]",
+      "properties": { "value": "[parameters('secretValue')]" },
+      "dependsOn": [
+        "[resourceId('Microsoft.KeyVault/vaults', parameters('keyVaultName'))]"
+      ]
+    }
     ]
 }
