@@ -3,7 +3,7 @@
 - [What's In This Repository?](#-whats-in-this-repository)
 - [Quick Guide for Deployment Options by Language](#-quick-guide-for-deployment-options-by-language)
 - **[Template Scenarios](#-template-scenarios)**
-  - [Scenario 1](#scenario-1-logic-app-standard-hosted-on-firewall-enabled-storage-account-with-user-assigned-managed-identity)
+  - [Scenario 1](#scenario-1-logic-app-standard-hosted-on-firewall-enabled-storage-account-with-user-assigned-managed-identity) Logic App Standard hosted on Firewall-enabled Storage Account with User-Assigned Managed Identity
   - [Scenario 2](#Logic-App-Standard-hosted-on-Firewall-enabled-Storage-Account-with-User-Assigned-Managed-Identity,-integrated-with-a-NAT-Gateway,-Public-IP,-and-Public-IP-Prefix)
   - [Scenario 3](Logic-App-Standard-hosted-on-Firewall-enabled-Storage-Account-with-User-Assigned-Managed-Identity,-integrated-with-an-SFTP-enabled-Storage-Account)
   - [Scenario 4](Logic-App-Standard-hosted-on-Firewall-enabled-Storage-Account-with-User-Assigned-Managed-Identity,-integrated-with-Private-Endpoint-enabled-Service-Bus-Namespace)
