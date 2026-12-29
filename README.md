@@ -750,6 +750,36 @@ Get Properties
 
 ***
 
+### Scenario 15: Logic App Standard hosted on Private Endpoint-enabled Storage Account with User-Assigned Managed Identity, with an app setting stored in an Azure Key Vault secret 
+
+🔒 | 🗂️
+
+| Deployment File | Quick Deploy |
+| :-------------: | :-------------: |
+| [ARM](https://github.com/kaly-d/InternalARMTemplates/blob/main/Logic%20App%20Standard/ARM/Scenario15File1.json)  | [![Deploy to Azure](https://aka.ms/deploytoazurebutton)](https://portal.azure.com/#create/Microsoft.Template/uri/https%3A%2F%2Fraw.githubusercontent.com%2Fkaly-d%2FInternalARMTemplates%2Frefs%2Fheads%2Fmain%2FLogic%2520App%2520Standard%2FARM%2FScenario15File1.json)  |
+
+
+<details>
+  <summary>🔎 What's Included In This Deployment</summary>
+
+  - Virtual Network + 4 Subnets (1 for Logic App, 1 for Storage, 1 for Virtual Machine, 1 for Key Vault)
+  - User-Assigned Managed Identity
+  - Azure Key Vault
+  - App Service Plan (WS1 SKU)
+  - Storage Account (Public Access Disabled)
+  - Private DNS Zones for Key Vault, File, Blob, Queue, and Table Services
+  - Virtual Network Links for VNET and Private DNS Zones
+  - Private Endpoints for Key Vault, File, Blob, Queue, and Table Services
+  - Private DNS Zone Groups for Key Vault, File, Blob, Queue, and Table Services
+  - [Grant UAMI permissions on Storage]
+  - Logic App Standard (hosted on WS1)
+  - [Associates Logic App Standard with VNET/subnet]
+  - [Authenticates the User-Assigned Managed Identity & System-Assigned Managed Identity on Key Vault]
+
+</details>
+
+***
+
 ## ② Logic App Consumption
 
 ### Scenario 1: Logic App Consumption connected to a Logic App Custom Connector
