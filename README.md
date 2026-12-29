@@ -3,6 +3,22 @@
 - [What's In This Repository?](#-whats-in-this-repository)
 - [Quick Guide for Deployment Options by Language](#-quick-guide-for-deployment-options-by-language)
 - **[Template Scenarios](#-template-scenarios)**
+  - [Scenario 1](#scenario-1-logic-app-standard-hosted-on-firewall-enabled-storage-account-with-user-assigned-managed-identity)
+  - [Scenario 2](#Logic-App-Standard-hosted-on-Firewall-enabled-Storage-Account-with-User-Assigned-Managed-Identity,-integrated-with-a-NAT-Gateway,-Public-IP,-and-Public-IP-Prefix)
+  - [Scenario 3](Logic-App-Standard-hosted-on-Firewall-enabled-Storage-Account-with-User-Assigned-Managed-Identity,-integrated-with-an-SFTP-enabled-Storage-Account)
+  - [Scenario 4](Logic-App-Standard-hosted-on-Firewall-enabled-Storage-Account-with-User-Assigned-Managed-Identity,-integrated-with-Private-Endpoint-enabled-Service-Bus-Namespace)
+  - [Scenario 5](Logic-App-Standard-hosted-on-Private-Endpoint-enabled-Storage-Account-with-User-Assigned-Managed-Identity)
+  - [Scenario 6](Logic-App-Standard-hosted-on-Private-Endpoint-enabled-Storage-Account-with-User-Assigned-Managed-Identity,-integrated-with-a-Windows-VM)
+  - [Scenario 7](Logic-App-Standard-hosted-on-Private-Endpoint-enabled-Storage-Account-with-User-Assigned-Managed-Identity,-integrated-with-an-SFTP-enabled-Storage-Account)
+  - [Scenario 8](Logic-App-Standard-hosted-on-Private-Endpoint-enabled-Storage-Account-with-User-Assigned-Managed-Identity,-integrated-with-Private-Endpoint-enabled-Premium-tier-Service-Bus-Namespace)
+  - [Scenario 9](Logic-App-Standard-hosted-on-Private-Endpoint-enabled-Storage-Account-with-User-Assigned-Managed-Identity,-integrated-with-a-Windows-VM,-and-File-Share-mounted/integrated-with-Logic-App)
+  - [Scenario 10](Logic-App-Standard-hosted-on-Private-Endpoint-enabled-Storage-Account-with-User-Assigned-Managed-Identity,-integrated-with-a-Windows-VM,-and-File-Share-mounted/integrated-with-Logic-App-(⚠️-with-Auto-Shutdown-feature))
+  - [Scenario 11](Logic-App-Standard-hosted-on-Firewall-enabled-Storage-Account-with-User-Assigned-Managed-Identity,-integrated-with-a-SQL-Server-with-Public-Access-set-to-Selected-networks-and-IPs)
+  - [Scenario 12](Logic-App-Standard-hosted-on-Private-Endpoint-enabled-Storage-Account-with-User-Assigned-Managed-Identity,-integrated-with-a-Windows-SQL-VM-and-Private-Endpoint-enabled-SQL-Server/Database-and-User-Assigned-Managed-Identity-authentication)
+  - [Scenario 13](Logic-App-Standard-hosted-on-Private-Endpoint-enabled-Storage-Account-with-User-Assigned-Managed-Identity,-integrated-with-a-Windows-VM-hosting-MSMQ-Server)
+  - [Scenario 14](Logic-App-Standard-hosted-on-Private-Endpoint-enabled-Storage-Account-with-User-Assigned-Managed-Identity,-integrated-with-a-Private-Endpoint-enabled-Key-Vault-and-User/System-Assigned-Managed-Identity-authentication)
+  - [Scenario 15](Logic-App-Standard-hosted-on-Private-Endpoint-enabled-Storage-Account-with-User-Assigned-Managed-Identity,-with-an-app-setting-stored-in-an-Azure-Key-Vault-secret)
+
 
 # 📦 What's In This Repository?
 
@@ -493,7 +509,7 @@ Below are the templates that are created for various scenarios, categorized by t
 1. On the SQL Database, go to **Query editor** and run the following commands.
 
 ```SQL
-CREATE USER [YOUR-SERVICE-PRINCIPAL-NAME] 
+CREATE USER [YOUR-SERVICE-PRINCIPAL-NAME](
 FROM EXTERNAL PROVIDER; 
 ALTER ROLE db_datareader ADD MEMBER [YOUR-SERVICE-PRINCIPAL-NAME];
 ALTER ROLE db_datawriter ADD MEMBER [YOUR-SERVICE-PRINCIPAL-NAME];
