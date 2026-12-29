@@ -17,12 +17,14 @@
         },
         "aadAdminLogin": {
             "type": "String",
+            "defaultValue": "[deployer().userPrincipalName]",
             "metadata": {
                 "description": "Azure AD admin UPN or display name. This is your UPN, like user@example.com"
             }
         },
         "aadAdminObjectId": {
             "type": "String",
+            "defaultValue": "[deployer().objectId]",
             "metadata": {
                 "description": "Azure AD admin Object ID (GUID). Navigate to Azure Portal > Users > [Your ID] > and copy the Object ID"
             }
