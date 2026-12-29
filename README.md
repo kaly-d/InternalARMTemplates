@@ -509,11 +509,12 @@ Below are the templates that are created for various scenarios, categorized by t
 1. On the SQL Database, go to **Query editor** and run the following commands.
 
 ```SQL
-CREATE USER [YOUR-SERVICE-PRINCIPAL-NAME](
-FROM EXTERNAL PROVIDER; 
-ALTER ROLE db_datareader ADD MEMBER [YOUR-SERVICE-PRINCIPAL-NAME];
-ALTER ROLE db_datawriter ADD MEMBER [YOUR-SERVICE-PRINCIPAL-NAME];
-ALTER ROLE db_owner ADD MEMBER [YOUR-SERVICE-PRINCIPAL-NAME];
+CREATE USER [YOUR-USER-ASSIGNED-IDENTITY-NAME]
+FROM EXTERNAL PROVIDER
+WITH OBJECT_ID = '[YOUR-USER-ASSIGNED-IDENTITY-OBJECT-ID]';
+ALTER ROLE db_datareader ADD MEMBER [YOUR-USER-ASSIGNED-IDENTITY-NAME];
+ALTER ROLE db_datawriter ADD MEMBER [YOUR-USER-ASSIGNED-IDENTITY-NAME];
+ALTER ROLE db_owner ADD MEMBER [YOUR-USER-ASSIGNED-IDENTITY-NAME];
 ```
 
 🔗 See here for a list of database roles: [Database Roles](https://learn.microsoft.com/en-us/sql/relational-databases/security/authentication-access/database-level-roles?view=sql-server-ver17#fixed-database-roles)
